@@ -1,29 +1,39 @@
 package com.proyectofinal.api_proyectofinal.model;
 
+import java.math.BigDecimal;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 
-
+@Entity
 public class Producto {
 
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
     private String nombre;
-    private double precio;
+    private BigDecimal precio;
     private int stock;
-    private String categoria;
 
-    
-    public Producto(String nombre, double precio, int stock, String categoria) {
+    @ManyToOne
+    @JoinColumn(name = "categoria_id")
+    private Categoria categoria;
+
+    public Producto(String nombre, BigDecimal precio, int stock, Categoria categoria) {
         this.nombre = nombre;
         this.precio = precio;
         this.stock = stock;
         this.categoria = categoria;
     }
 
-
+    // Constructor vacío: lo necesita JPA para crear los objetos al leer la base
     public Producto() {
     }
-
 
     public int getId() {
         return id;
@@ -41,11 +51,11 @@ public class Producto {
         this.nombre = nombre;
     }
 
-    public double getPrecio() {
+    public BigDecimal getPrecio() {
         return precio;
     }
 
-    public void setPrecio(double precio) {
+    public void setPrecio(BigDecimal precio) {
         this.precio = precio;
     }
 
@@ -57,33 +67,25 @@ public class Producto {
         this.stock = stock;
     }
 
-    public String getCategoria() {
+    public Categoria getCategoria() {
         return categoria;
     }
 
-    public void setCategoria(String categoria) {
+    public void setCategoria(Categoria categoria) {
         this.categoria = categoria;
     }
 
-    //tostring: sobreescribe el método heredado de Object, sirve para mostrar el producto en consola
     @Override
     public String toString() {
-        return  "* ID: " + id + "\n" +
-
-                "- Nombre: " + nombre + "\n" +
-                "- Precio: " + precio + "\n" +
-                "- Stock: " + stock + "\n" +
-                "- Categoría: " + categoria + "\n";
+        String nombreCategoria = (categoria != null) ? categoria.getNombre() : "sin categoría";
+        return "ID: " + id +
+                " | " + nombre +
+                " | $" + precio +
+                " | Stock: " + stock +
+                " | Categoría: " + nombreCategoria;
     }
 
     public void mostrar() {
-        System.out.println("* ID: " + id + "\n" + 
-            "- Nombre: " + nombre + "\n" +
-            "- Precio: " + precio + "\n" +
-            "- Stock: " + stock + "\n" +
-            "- Categoría: " + categoria + "\n");
-
+        System.out.println(this);
     }
-
-
 }

@@ -9,9 +9,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 
-// Una línea del pedido: un producto con su cantidad.
-// Igual que Producto -> Categoria, usa @ManyToOne: muchas líneas pueden
-// pertenecer al mismo pedido y muchas líneas pueden apuntar al mismo producto.
+
 @Entity
 public class LineaPedido {
 

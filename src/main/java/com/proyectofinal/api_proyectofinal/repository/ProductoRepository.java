@@ -19,7 +19,7 @@ public interface ProductoRepository extends JpaRepository<Producto, Integer> {
     @Query("SELECT SUM(p.precio * p.stock) FROM Producto p")
     BigDecimal calcularValorInventario();
 
-    @Query("SELECT new com.techlab.api_techlab.dto.ProductoConCategoria(p.id, p.nombre, p.precio, p.stock, c.nombre) "
+    @Query("SELECT new com.proyectofinal.api_proyectofinal.dto.ProductoConCategoria(p.id, p.nombre, p.precio, p.stock, c.nombre) "
             + "FROM Producto p JOIN p.categoria c")
     List<ProductoConCategoria> listarConCategoria();
 

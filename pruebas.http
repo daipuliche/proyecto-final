@@ -8,7 +8,7 @@
 
 ### ---------------------------------------------------------------------
 ### 1. GET productos -> 200 OK
-### 
+### DP -> OK - Listado de productos
 ### ---------------------------------------------------------------------
 GET http://localhost:8080/productos
 
@@ -21,112 +21,128 @@ POST http://localhost:8080/productos
 Content-Type: application/json
 
 {
-  "nombre": "Remera",
-  "precio": 15000,
-  "stock": 10,
-  "categoria": "Ropa"
+  "nombre": "Cabernet Franc",
+  "precio": 8000,
+  "stock": 6,
+  "categoria": "Tinto"
 }
 
 
 ### ---------------------------------------------------------------------
 ### 3. GET por id -> 200 OK
 ### Usar un id que exista (el primer producto creado tiene id 1).
+### DP -> OK - Producto con id 4
 ### ---------------------------------------------------------------------
-GET http://localhost:8080/productos/1
+GET http://localhost:8080/productos/4
 
 
 ### ---------------------------------------------------------------------
 ### 4. PUT actualizar -> 200 OK
 ### El id va en la URL (@PathVariable) y los datos nuevos en el cuerpo (@RequestBody).
 ### ---------------------------------------------------------------------
-PUT http://localhost:8080/productos/1
+PUT http://localhost:8080/productos/4
 Content-Type: application/json
 
 {
-  "nombre": "Remera estampada",
-  "precio": 18000,
-  "stock": 8,
-  "categoria": "Ropa"
+  "nombre": "Cabernet",
+  "precio": 22000,
+  "stock": 18,
+  "categoria": "Tinto"
 }
 
 
 ### ---------------------------------------------------------------------
 ### 5. DELETE eliminar -> 204 No Content
 ### La respuesta no tiene cuerpo. Después, repetir el GET por id (bloque 3).
+### DP -> OK - Eliminado ID 2
 ### ---------------------------------------------------------------------
-DELETE http://localhost:8080/productos/1
+DELETE http://localhost:8080/productos/2
 
 
 ### =====================================================================
 ### 
 ### =====================================================================
-### 18. GET buscar por nombre -> 200 OK
-GET http://localhost:8080/productos?nombre=cafe
-### 19. GET buscar por nombre en mayúsculas -> 200 OK
-GET http://localhost:8080/productos?nombre=CAFE
+### 6. GET buscar por nombre -> 200 OK
+### DP -> OK - Producto con nombre "Pinot Noir"
+GET http://localhost:8080/productos?nombre=Pinot Noir
 
-### 23. GET por categoría -> 200 OK
-GET http://localhost:8080/productos/categoria/Electrónica
+### 7. GET buscar por nombre en mayúsculas -> 200 OK
+### DP -> OK - Producto con nombre "MALBEC"
+GET http://localhost:8080/productos?nombre=MALBEC
+
+### 8. GET por categoría -> 200 OK
+### DP -> OK - Productos de la categoría "Tinto"
+GET http://localhost:8080/productos/categoria/Tinto
 
 
-### 24. GET por una categoría sin productos -> 200 OK con []
-GET http://localhost:8080/productos/categoria/Zapatos
+### 9. GET por una categoría sin productos -> 200 OK con []
+### DP -> OK - No hay productos de la categoría "Rosado"
+GET http://localhost:8080/productos/categoria/Rosado
 
-### 28. GET valor del inventario -> 200 OK
+### 10. GET valor del inventario -> 200 OK
+### DP -> OK - Valor total del inventario
 GET http://localhost:8080/productos/valor-inventario
 
-### 29. GET productos con el nombre de su categoría -> 200 OK
+### 11. GET productos con el nombre de su categoría -> 200 OK
+### DP -> OK - Listado de productos con el nombre de su categoría
 GET http://localhost:8080/productos/con-categoria
 
 
-### Pedidos: crear pedido -> 201 Created
+### 12. Pedidos: crear pedido -> 201 Created
+### DP -> OK - Pedido creado
 POST http://localhost:8080/pedidos
 Content-Type: application/json
 
 {
   "items": [
-    { "productoId": 1, "cantidad": 2 },
-    { "productoId": 2, "cantidad": 1 }
+    { "productoId": 3, "cantidad": 5 },
+    { "productoId": 4, "cantidad": 2 }
   ]
 }
 
 
-### Pedidos: listar -> 200 OK
+### 13. Pedidos: listar -> 200 OK
+### DP -> OK - Listado de pedidos, dos creados.
 GET http://localhost:8080/pedidos
 
 
-### Pedidos: obtener por id -> 200 OK
-GET http://localhost:8080/pedidos/1
+### 14. Pedidos: obtener por id -> 200 OK
+### DP -> OK - Pedido con id 2
+GET http://localhost:8080/pedidos/2
 
 
-### Pedidos: id inexistente -> 404
-GET http://localhost:8080/pedidos/999
+### 15. Pedidos: id inexistente -> 404
+### DP -> OK - Pedido con id 10 no existe.
+GET http://localhost:8080/pedidos/10
 
 
-### Pedidos: stock insuficiente -> 400
+### 16. Pedidos: stock insuficiente -> 400
+### DP -> OK - Pedido con cantidad mayor al stock disponible.
 POST http://localhost:8080/pedidos
 Content-Type: application/json
 
 {
   "items": [
     { "productoId": 1, "cantidad": 1 },
-    { "productoId": 2, "cantidad": 9999 }
+    { "productoId": 5, "cantidad": 9999 }
   ]
 }
 
 
-### Pedidos: producto inexistente -> 404
+### 17.Pedidos: producto inexistente -> 404
+### DP -> OK - Pedido con producto inexistente.
 POST http://localhost:8080/pedidos
 Content-Type: application/json
 
 {
   "items": [
-    { "productoId": 999, "cantidad": 1 }
+    { "productoId": 20, "cantidad": 1 }
   ]
 }
 
 
-### Pedidos: sin productos -> 400
+### 18.Pedidos: sin productos -> 400
+### DP -> OK - Pedido sin productos
 POST http://localhost:8080/pedidos
 Content-Type: application/json
 
@@ -135,5 +151,5 @@ Content-Type: application/json
 }
 
 
-### Productos: eliminar un producto que figura en pedidos -> 409
+### 19. Productos: eliminar un producto que figura en pedidos -> 409
 DELETE http://localhost:8080/productos/1
